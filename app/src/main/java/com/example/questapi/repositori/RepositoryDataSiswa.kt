@@ -6,6 +6,9 @@ import com.example.questapi.modeldata.DataSiswa
 interface RepositoryDataSiswa {
     suspend fun getDataSiswa() : List<DataSiswa>
     suspend fun postdataSiswa(dataSiswa: DataSiswa):retrofit2.Response<Void>
+    suspend fun getStatusSiswa(id: Int): DataSiswa
+    suspend fun editStatusSiswa(id: Int, dataSiswa: DataSiswa): retrofit2.Response<Void>
+    suspend fun hapusSatuSiswa(id: Int): retrofit2.Response<Void>
 }
 
 class JaringanRepositoryDataSiswa(
