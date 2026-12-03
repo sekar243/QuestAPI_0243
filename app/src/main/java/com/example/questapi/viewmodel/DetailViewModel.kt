@@ -43,11 +43,24 @@ class DetailViewModel(
             statusUIDetail = StatusUIDetail.Loading
             statusUIDetail = try {
                 StatusUIDetail.Success(statusiswa = repositoryDataSiswa.getStatusSiswa(idSiswa))
-            } catch (e: IOException) {
-                StatusUIDetail.Error
-            } catch (e: HttpException) {
+            }
+            catch (e: IOException) {
                 StatusUIDetail.Error
             }
+            catch (e: HttpException) {
+                StatusUIDetail.Error
+            }
+        }
+    }
+
+    @SuppressLint("SuspiciousIndentation")
+    suspend fun hapusSatuSiswa() {
+        val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
+
+        if (resp.isSuccessful) {
+            println("Sukses Hapus Data : ${resp.message()}")
+        } else {
+            println("Gagal Hapus Data : ${resp.errorBody()}")
         }
     }
 }
