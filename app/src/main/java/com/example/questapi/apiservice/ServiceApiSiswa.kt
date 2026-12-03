@@ -20,5 +20,7 @@ interface ServiceApiSiswa {
     @GET ("baca1Teman.php/{id}")
     suspend fun getStatusSiswa(@Query("id") id: Int): DataSiswa
 
+    @PUT ("editTM.php/{id}")
+    suspend fun putSiswa(@Path("id") id: Int, @Body dataSiswa: DataSiswa): retrofit2.Response<Void>
 
 }
