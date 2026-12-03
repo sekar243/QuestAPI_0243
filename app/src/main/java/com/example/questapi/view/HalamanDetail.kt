@@ -100,13 +100,19 @@ private fun BodyDetailDataSiswa(
         verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
     ) {
         var deleteConfirmationRequired by rememberSaveable { mutableStateOf(false) }
-        when (statusUIDetail) {
+        when(statusUIDetail){
             is StatusUIDetail.Success -> DetailDataSiswa(
                 siswa = statusUIDetail.statusiswa,
-                modifier = Modifier.fillMaxWidth()
-            )
-
+                modifier = Modifier.fillMaxWidth())
             else -> {}
         }
-    }
+        OutlinedButton(
+            onClick = { deleteConfirmationRequired = true },
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(stringResource(R.string.delete))
+
+            }
+        }
 }
