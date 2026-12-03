@@ -16,5 +16,14 @@ class EditViewModel (savedStateHandle: SavedStateHandle,private val repositoryDa
         private set
 
     private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiEdit.itemIdArg])
-
+    init {
+        viewModelScope.launch {
+            uiStateSiswa = repositoryDataSiswa.getStatusSiswa(idSiswa)
+                .toUiStateSiswa(true)
+        }
+    }
+    fun updateUiState(detailSiswa: DetailSiswa) {
+        uiStateSiswa =
+            UIStateSiswa(detailSiswa = detailSiswa, isEntryValid = validasiInput(detailSiswa))
+    }
 }
