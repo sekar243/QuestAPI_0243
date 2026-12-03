@@ -3,6 +3,7 @@ package com.example.questapi.view
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -46,6 +47,7 @@ import com.example.questapi.viewmodel.StatusUiSiswa
 fun HomeScreen(
     //edit 1.1 : tambahkan parameter navigateToItemEntry
     navigateToItemEntry: () -> Unit,
+    navigateToItemUpdate: (Int) -> Unit,
 
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(factory =
@@ -81,6 +83,7 @@ fun HomeScreen(
     ) { innerPadding ->
         HomeBody(
             statusUiSiswa = viewModel.listSiswa,
+            onSiswaClick = navigateToItemUpdate,
             retryAction = viewModel::loadSiswa,
             modifier = modifier
                 .padding(innerPadding)
@@ -94,6 +97,7 @@ fun HomeBody(
     statusUiSiswa: StatusUiSiswa,
     //edit 2.3 tambahkan parameter onSiswaClick
 
+    onSiswaClick: (Int) -> Unit,
     retryAction: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -106,8 +110,9 @@ fun HomeBody(
             //edit 2.5 : tambahkan event onSiswaClick
             is StatusUiSiswa.Success -> DaftarSiswa(itemSiswa =
                 statusUiSiswa.siswa,
+                onSiswaClick = { onSiswaClick(it.id) }
 
-                )
+            )
             is StatusUiSiswa.Error -> ErrorScreen(
                 retryAction,
                 modifier = modifier.fillMaxSize()
@@ -146,6 +151,7 @@ fun DaftarSiswa(
     itemSiswa : List<DataSiswa>,
     //edit 2.1 : tambahkan parameter onSiswaClick
 
+    onSiswaClick: (DataSiswa) -> Unit,
     modifier: Modifier = Modifier
 ){
     LazyColumn(modifier = Modifier){
@@ -155,6 +161,7 @@ fun DaftarSiswa(
                 siswa = person,
                 modifier = Modifier
                     .padding(all = dimensionResource(id = R.dimen.padding_small))
+                    .clickable { onSiswaClick(person) }
             )
         }
     }
